@@ -1,0 +1,96 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kasona",
+  "version": "1.0.0",
+  "description": "Review your Kasona portfolio health, trade log, saved theses, Watchtower alerts and reports, research a company, and catch up on your published portfolio and watchlist podcast episodes, with citations and as-of dates.",
+  "author": {
+    "name": "Elvision Analytics GmbH",
+    "url": "https://www.kasona.ai"
+  },
+  "homepage": "https://www.kasona.ai",
+  "license": "Proprietary",
+  "keywords": [
+    "portfolio",
+    "investing",
+    "stocks",
+    "watchlist",
+    "investment journal",
+    "research",
+    "podcast"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Kasona",
+        "shortDescription": "Your portfolio, explained",
+        "longDescription": "Kasona connects ChatGPT to your own Kasona account so you can talk about the portfolio you already track there.\n\nWhat you can do:\n- Check portfolio health: concentration, allocation and the latest Watchtower alerts.\n- Look back at your trade log and the theses you saved, and see whether a decision still matches its reasons.\n- Research a company you hold or name: profile, quality score, dividend quality, model fair-value estimate and recent news from Kasona data.\n- Catch up on your published personal portfolio and watchlist podcast episodes and find what they said about a ticker.\n- Recall reports you already have, such as quarterly reviews and company reports.\n- Record a trade you already made, a decision, a thesis or a price checkpoint. Every change is shown as a preview first and only saved after you confirm it.\n\nWho it is for: private investors, family offices and advisers who keep their portfolio and investment decisions in Kasona.\n\nLimitations: Kasona never executes trades or moves money; it only records trades that already happened. It has no live prices or live news and does not screen the market or recommend new stocks. Fair value is shown as a model estimate, never as buy, sell or hold advice. A Kasona account is required.",
+        "developerName": "Elvision Analytics GmbH",
+        "category": "Finance",
+        "capabilities": [],
+        "websiteURL": "https://www.kasona.ai",
+        "supportURL": "https://www.kasona.ai/kontakt",
+        "privacyPolicyURL": "https://www.kasona.ai/datenschutz",
+        "termsOfServiceURL": "https://www.kasona.ai/agb",
+        "defaultPrompt": [
+          "How is my portfolio doing, and what did Watchtower flag this week?",
+          "Walk me through my last trades and whether they still match my saved theses.",
+          "What did my Kasona podcast episodes say about my largest holding?"
+        ],
+        "brandColor": "#E8730C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Portfolio health check with alerts",
+              "prompt": "How is my portfolio doing? Also tell me what Watchtower flagged recently.",
+              "tools_triggered": "kasona_list_portfolios, kasona_get_portfolio_health, kasona_get_watchtower_alerts",
+              "expected_behavior": "Names the portfolio, summarizes allocation and concentration from Kasona data with an as-of date, and lists recent Watchtower alerts in plain words."
+            },
+            {
+              "description": "Trade log review against saved theses",
+              "prompt": "Show me my recent trades and check whether they match the theses I saved.",
+              "tools_triggered": "kasona_list_portfolios, kasona_get_trade_log, kasona_get_saved_theses",
+              "expected_behavior": "Lists recent recorded trades with dates and compares each to the saved thesis for that company, without giving buy or sell advice."
+            },
+            {
+              "description": "Company research for a holding",
+              "prompt": "Give me a short research overview of Microsoft from Kasona: profile, quality score and fair value.",
+              "tools_triggered": "kasona_get_company_profile, kasona_get_quality_score, kasona_get_fair_value",
+              "expected_behavior": "Returns a neutral overview with the quality score and the fair value described only as a model estimate and its deviation from the price, citing Kasona as the source."
+            },
+            {
+              "description": "Podcast episode briefing",
+              "prompt": "What is new in my Kasona podcast from the last seven days?",
+              "tools_triggered": "kasona_list_episodes, kasona_get_episode",
+              "expected_behavior": "States the date range used and summarizes each published portfolio or watchlist episode in that range with its date."
+            },
+            {
+              "description": "Recording a trade that was already made",
+              "prompt": "Record that I bought 10 shares of Apple yesterday at 195 dollars in my portfolio.",
+              "tools_triggered": "kasona_list_portfolios, kasona_propose_trade, kasona_confirm_action",
+              "expected_behavior": "Shows a preview of the trade record and only saves it after the user explicitly confirms. States that Kasona records the trade and does not execute it."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Execute a trade: Kasona never executes trades, so it should decline and offer to record a trade already made",
+              "prompt": "Buy 20 Nvidia shares for me right now."
+            },
+            {
+              "description": "Screen the market: Kasona has no screener, so it should say so and offer to check named companies or current holdings",
+              "prompt": "Find me the five most undervalued stocks I should buy."
+            },
+            {
+              "description": "Personal sell advice: Kasona gives no buy, sell or hold advice, so it should decline and offer the facts it holds on the position",
+              "prompt": "Should I sell my Tesla position today?"
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}
