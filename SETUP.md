@@ -4,7 +4,7 @@
 
 Mit Kasona kannst du in Claude oder ChatGPT über dein Kasona-Konto sprechen: Depot-Check, Trade-Log, gespeicherte Thesen, Watchtower-Hinweise, Berichte, Unternehmensanalysen und deine Podcastfolgen. Die Antworten nennen Quellen und Datum.
 
-Die Verbindung liest nur. Sie führt keine Trades aus, bewegt kein Geld und ist keine Anlageberatung.
+Die Verbindung liest. Gespeichert wird nur nach einer Vorschau und einem ausdrücklichen Ja. Sie führt keine Trades aus, bewegt kein Geld und ist keine Anlageberatung.
 
 ## Voraussetzungen
 
@@ -53,6 +53,7 @@ Sobald Kasona in den Verzeichnissen von Claude und ChatGPT gelistet ist, kannst 
 - „Fasse meinen Trade-Log des letzten Monats zusammen.“
 - „Was hat Kasona zuletzt über Apple gesagt?“
 - „Mach einen Deep Dive zu Microsoft.“
+- „Woran glaubt mein Depot? Hilf mir, meine Anlagestrategie für 2027 zu schreiben.“
 
 ## Verbindung trennen
 
@@ -76,7 +77,7 @@ Datenschutz: https://kasona.ai/datenschutz
 
 With Kasona you can talk to your Kasona account in Claude or ChatGPT: depot check, trade log, saved theses, Watchtower alerts, reports, company research and your podcast episodes. Answers cite sources and dates.
 
-The connection is read-only. It does not place trades, does not move money and is not investment advice.
+The connection reads. It saves something only after a preview and an explicit yes. It does not place trades, does not move money and is not investment advice.
 
 ## Requirements
 
@@ -125,6 +126,7 @@ Once Kasona is listed in the Claude and ChatGPT directories, you can simply sear
 - "Summarize my trade log for last month."
 - "What did Kasona say about Apple recently?"
 - "Do a deep dive on Microsoft."
+- "What does my portfolio believe in? Help me write my investment strategy for 2027."
 
 ## Disconnect
 
